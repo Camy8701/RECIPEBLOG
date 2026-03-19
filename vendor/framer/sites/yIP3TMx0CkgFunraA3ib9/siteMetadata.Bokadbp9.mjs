@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime.D1deASqF.mjs";function t(e,t){return{description:`A warm, modern Framer template for food creators. Share recipes, write blog content, and sell digital products from one beautifully designed website.`,robots:`max-image-preview:large`,socialImage:`../../assets/vbX1Th03cDLZS5aEhJyjB6uUEeM.png`,title:`SAVORY — Food Creator Website Template for Recipes & Blogs`}}var n=e((()=>{}));export{t as n,n as t};
+//# sourceMappingURL=siteMetadata.Bokadbp9.mjs.map

@@ -1,0 +1,2 @@
+import{t as e}from"./rolldown-runtime.D1deASqF.mjs";var t,n,r=e((()=>{t={H9C0fjVwU:{borderRadius:0,bottomLeftRadius:0,bottomRightRadius:0,boxShadow:``,isMixedBorderRadius:!1,isRed:!1,topLeftRadius:0,topRightRadius:0}},n={}}));export{r as n,t as r,n as t};
+//# sourceMappingURL=componentPresets.D1wV1FSB.mjs.map
