@@ -253,6 +253,22 @@ function stripExternalRuntimeTags(html) {
   return output;
 }
 
+function stripBrokenClientRuntime(html) {
+  let output = html.replace(/<link rel="modulepreload"[^>]*>/g, "");
+
+  output = output.replace(
+    /<script type="module"[^>]*data-framer-bundle="main"[^>]*><\/script>/g,
+    "",
+  );
+
+  output = output.replace(
+    /<script type="framer\/handover" id="__framer__handoverData">[\s\S]*?<\/script>/g,
+    "",
+  );
+
+  return output;
+}
+
 function stubStandaloneDependencies(html, route) {
   let output = html.replace(/href="https:\/\/www\.framer\.com"/g, 'href="./"');
 
@@ -389,6 +405,7 @@ async function writeStandalonePages(routes) {
 
     let rewritten = rewriteMirroredUrls(rawHtml, pageFile);
     rewritten = stripExternalRuntimeTags(rewritten);
+    rewritten = stripBrokenClientRuntime(rewritten);
     rewritten = stubStandaloneDependencies(rewritten, route);
     rewritten = rewritten.replace(
       /<link[^>]+href="https:\/\/framerusercontent\.com\/sites\/icons\/default-favicon-light\.v1\.png"[^>]*>/g,
