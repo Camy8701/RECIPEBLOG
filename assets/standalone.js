@@ -8,93 +8,33 @@
     products: [
       {
         id: "weeknight-cookbook",
-        name: "Weeknight Reset Kit",
-        slug: "weeknight-reset-kit",
-        category: "Meal Plans",
-        price: 27,
-        compareAt: 54,
-        badge: "Sale",
-        accent: "#caa9f4",
-        imagePath:
-          "vendor/framer/images/CgZGSaqsJpzhwHeOEYgdd0mdSE__scale-down-to_3D2048_26width_3D1456_26height_3D2184.jpg",
-        tagline: "Low-stress dinner structure for seven nights.",
+        name: "The Weeknight Cookbook",
+        slug: "the-weeknight-cookbook",
+        category: "Cookbook",
+        price: 28,
+        tagline: "30 simple, cozy recipes for real life.",
         description:
-          "A digital system of weeknight meal flows, grocery cues, and prep shortcuts for cooks who want dinner to feel easier.",
+          "Fast meals, familiar ingredients, and low-pressure dinner ideas built for busy weeks.",
       },
       {
         id: "five-ingredient-kitchen",
-        name: "Recipe Newsletter Templates",
-        slug: "recipe-newsletter-templates",
-        category: "Templates",
-        price: 37,
-        compareAt: 67,
-        badge: "Sale",
-        accent: "#f2cc53",
-        imagePath:
-          "vendor/framer/images/rwVsHN2z0xmbPJE9QYWKdZo44__scale-down-to_3D2048_26width_3D1456_26height_3D2184.jpg",
-        tagline: "Email sequences tailored for food drops and launches.",
+        name: "The 5-Ingredient Kitchen",
+        slug: "the-5-ingredient-kitchen",
+        category: "Guide",
+        price: 18,
+        tagline: "Minimal recipes when you do not want to think.",
         description:
-          "Welcome, nurture, and launch emails built for recipe creators, memberships, and digital kitchen offers.",
+          "A tightly edited recipe guide for nights when you need dinner to stay simple but still feel good.",
       },
       {
         id: "sunday-reset-plan",
-        name: "Social Launch Canva Bundle",
-        slug: "social-launch-canva-bundle",
-        category: "Templates",
-        price: 67,
-        compareAt: 147,
-        badge: "Sale",
-        accent: "#f1c948",
-        imagePath:
-          "vendor/framer/images/8uizOnW5kYp69uo8wuXAcQSAzK4__scale-down-to_3D2048_26width_3D1456_26height_3D2184.jpg",
-        tagline: "A polished content system for promos, stories, and launch weeks.",
+        name: "Sunday Reset Meal Plan",
+        slug: "sunday-reset-meal-plan",
+        category: "Meal Plan",
+        price: 14,
+        tagline: "7 days of calm prep and practical shopping.",
         description:
-          "Transform your recipe drops with adaptable social graphics, caption frameworks, and high-clarity launch assets.",
-      },
-      {
-        id: "digital-product-playbook",
-        name: "Digital Product Business eBook",
-        slug: "digital-product-business-ebook",
-        category: "Ebooks",
-        price: 27,
-        compareAt: 47,
-        badge: "Sale",
-        accent: "#ec7d90",
-        imagePath:
-          "vendor/framer/images/J1HDYzTZrxiodQ4UQZVzVpb7fMQ__scale-down-to_3D2048_26width_3D1456_26height_3D2184.jpg",
-        tagline: "A roadmap for packaging ideas into confident offers.",
-        description:
-          "A practical eBook for turning recipes, planning systems, and creator knowledge into structured digital products.",
-      },
-      {
-        id: "profitable-niche-guide",
-        name: "Find Your Profitable Niche",
-        slug: "find-your-profitable-niche",
-        category: "Courses & Guides",
-        price: 47,
-        compareAt: 97,
-        badge: "Sale",
-        accent: "#c6a3ef",
-        imagePath:
-          "vendor/framer/images/4PmOSx2RxPYA3O7PZSjKw4xSk__scale-down-to_3D2048_26width_3D1456_26height_3D2184.jpg",
-        tagline: "Validate the offer before you build the full system.",
-        description:
-          "A guided workshop for identifying the angle, audience, and positioning that can carry a recipe-led business.",
-      },
-      {
-        id: "launch-strategy-kit",
-        name: "Launch Strategy Kit",
-        slug: "launch-strategy-kit",
-        category: "Marketing Kits",
-        price: 97,
-        compareAt: 197,
-        badge: "Sale",
-        accent: "#c44fa6",
-        imagePath:
-          "vendor/framer/images/lKYtT7B2AbUJZ5c3A5uvBDLFAKA__scale-down-to_3D2048_26width_3D1456_26height_3D2184.jpg",
-        tagline: "Confident launches for meal plans, notes, and creator drops.",
-        description:
-          "A campaign pack with launch timing, messaging hooks, and conversion touchpoints for digital product releases.",
+          "A weekly planning system with grocery notes, prep cues, and simple recipes that repeat well.",
       },
     ],
     posts: [
@@ -210,7 +150,7 @@ People relax when the host looks relaxed. Serve food in waves. Let there be paus
     newsletter: "savory-standalone-newsletter-v2",
     favorites: "savory-standalone-favorites-v2",
     orders: "savory-standalone-orders-v2",
-    products: "savory-standalone-products-v3",
+    products: "savory-standalone-products-v2",
   };
 
   const LISTING_ROUTES = new Set([
@@ -220,10 +160,6 @@ People relax when the host looks relaxed. Serve food in waves. Let there be paus
   ]);
 
   const SHOP_BUTTON_LABELS = /(buy now|shop all)/i;
-  const HOME_STATE = {
-    slideIndex: 0,
-    filter: "all",
-  };
   let toastTimer = null;
   let searchIndexCache = {};
 
@@ -355,25 +291,6 @@ People relax when the host looks relaxed. Serve food in waves. Let there be paus
       .replace(/'/g, "&#39;");
   }
 
-  function iconSvg(name) {
-    const icons = {
-      search:
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16L21 21"></path></svg>',
-      cart:
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5H6l2.1 9h9.5l2-7.2H8.2"></path><circle cx="10" cy="19" r="1.6"></circle><circle cx="18" cy="19" r="1.6"></circle></svg>',
-      user:
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 20c1.7-3 4.1-4.5 7-4.5S17.3 17 19 20"></path></svg>',
-      eye:
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12s3.8-5.5 10.5-5.5S22.5 12 22.5 12 18.7 17.5 12 17.5 1.5 12 1.5 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>',
-      arrowRight:
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"></path><path d="M12 5l7 7-7 7"></path></svg>',
-      arrowLeft:
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6"></path><path d="M12 5l-7 7 7 7"></path></svg>',
-    };
-
-    return icons[name] || "";
-  }
-
   function formatCurrency(value) {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
@@ -445,39 +362,8 @@ People relax when the host looks relaxed. Serve food in waves. Let there be paus
     writeJson(STORAGE_KEYS.session, session);
   }
 
-  function normalizeProduct(product, index = 0) {
-    const fallback =
-      SEED_DATA.products.find((entry) => entry.id === product?.id) ||
-      SEED_DATA.products[index % SEED_DATA.products.length] ||
-      {};
-
-    return {
-      ...fallback,
-      ...product,
-      price: Number(product?.price ?? fallback.price ?? 0),
-      compareAt: Number(product?.compareAt ?? fallback.compareAt ?? 0),
-      imagePath: product?.imagePath || fallback.imagePath,
-      accent: product?.accent || fallback.accent || "#caa9f4",
-      badge: product?.badge || fallback.badge || "Sale",
-    };
-  }
-
   function getProducts() {
-    const stored = readJson(STORAGE_KEYS.products, []);
-    const storedMap = new Map(stored.map((product) => [product.id, product]));
-
-    const seededProducts = SEED_DATA.products.map((seed, index) =>
-      normalizeProduct(
-        storedMap.has(seed.id) ? { ...seed, ...storedMap.get(seed.id) } : seed,
-        index,
-      ),
-    );
-
-    const extraProducts = stored
-      .filter((product) => !SEED_DATA.products.some((seed) => seed.id === product.id))
-      .map((product, index) => normalizeProduct(product, seededProducts.length + index));
-
-    return [...seededProducts, ...extraProducts];
+    return readJson(STORAGE_KEYS.products, SEED_DATA.products);
   }
 
   function setProducts(products) {
@@ -1055,8 +941,6 @@ People relax when the host looks relaxed. Serve food in waves. Let there be paus
         `,
       )
       .join("");
-
-    dock.classList.toggle("standalone-hidden", currentRoute === "/");
   }
 
   function bindNewsletterForms() {
@@ -1154,350 +1038,6 @@ People relax when the host looks relaxed. Serve food in waves. Let there be paus
     });
   }
 
-  function getHomepageProducts() {
-    return getProducts().slice(0, 6);
-  }
-
-  function getHomepageFilterKey(value) {
-    return slugify(value || "all");
-  }
-
-  function injectHomepageRedesign() {
-    const route = getCurrentRoute();
-    const existing = document.querySelector(".standalone-homepage");
-
-    if (route !== "/") {
-      if (existing) {
-        existing.remove();
-      }
-      document.body.classList.remove("standalone-homepage-mode");
-      return;
-    }
-
-    const main = document.getElementById("main");
-    if (!main) {
-      return;
-    }
-
-    document.body.classList.add("standalone-homepage-mode");
-
-    const currentUser = getCurrentUser();
-    const products = getHomepageProducts();
-    const posts = getPublishedPosts().slice(0, 3);
-    const heroProducts = products.slice(0, 3);
-    const categories = Array.from(new Set(products.map((product) => product.category))).map((label) => ({
-      key: getHomepageFilterKey(label),
-      label,
-    }));
-
-    if (!heroProducts.length) {
-      if (existing) {
-        existing.remove();
-      }
-      return;
-    }
-
-    if (HOME_STATE.slideIndex >= heroProducts.length) {
-      HOME_STATE.slideIndex = 0;
-    }
-
-    if (
-      HOME_STATE.filter !== "all" &&
-      !categories.some((category) => category.key === HOME_STATE.filter)
-    ) {
-      HOME_STATE.filter = "all";
-    }
-
-    const activeSlide = heroProducts[HOME_STATE.slideIndex];
-    const visibleProducts = products.filter((product) =>
-      HOME_STATE.filter === "all"
-        ? true
-        : getHomepageFilterKey(product.category) === HOME_STATE.filter,
-    );
-
-    let page = existing;
-    if (!page) {
-      page = document.createElement("div");
-      page.className = "standalone-homepage";
-      main.before(page);
-    }
-
-    page.innerHTML = `
-      <div class="standalone-homepage__inner">
-        <header class="standalone-home-header">
-          <a class="standalone-home-brand" href="${routeToHref("/")}">
-            <span class="standalone-home-brand__mark">SV</span>
-            <span class="standalone-home-brand__copy">
-              <strong>Savory</strong>
-              <span>studio</span>
-            </span>
-          </a>
-          <nav class="standalone-home-nav" aria-label="Homepage navigation">
-            ${[
-              ["Shop", routeToHref("/shop")],
-              ["Recipes", routeToHref("/all-recipes")],
-              ["Blog", routeToHref("/blog")],
-              ["About Us", routeToHref("/about")],
-              [
-                "Dashboard",
-                currentUser ? routeToHref("/dashboard") : buildHref("/auth", { redirect: "/dashboard" }),
-              ],
-              ["Admin", routeToHref("/admin")],
-            ]
-              .map(
-                ([label, href]) => `
-                  <a class="standalone-home-nav__link" href="${href}">${escapeHtml(label)}</a>
-                `,
-              )
-              .join("")}
-          </nav>
-          <div class="standalone-home-tools">
-            <a class="standalone-home-tools__item" href="${routeToHref("/search")}" aria-label="Search">
-              <span class="standalone-home-tools__icon">${iconSvg("search")}</span>
-            </a>
-            <a class="standalone-home-tools__item" href="${routeToHref("/cart")}" aria-label="Cart">
-              <span class="standalone-home-tools__icon">${iconSvg("cart")}</span>
-              ${
-                getCartCount()
-                  ? `<span class="standalone-home-tools__badge">${getCartCount()}</span>`
-                  : ""
-              }
-            </a>
-            <a class="standalone-home-tools__account" href="${
-              currentUser
-                ? routeToHref(isAdmin(currentUser) ? "/admin" : "/dashboard")
-                : buildHref("/auth", { redirect: "/dashboard" })
-            }">
-              <span class="standalone-home-tools__icon">${iconSvg("user")}</span>
-              <span>${escapeHtml(currentUser ? currentUser.name.split(" ")[0] : "Sign In")}</span>
-            </a>
-          </div>
-        </header>
-
-        <section class="standalone-home-hero">
-          <div class="standalone-home-hero__copy">
-            <p class="standalone-home-kicker">Local storefront edition</p>
-            <h1 class="standalone-home-hero__title">SAVORY STUDIO</h1>
-            <p class="standalone-home-hero__body">
-              Premium kitchen guides, creator notes, and digital recipe tools in one standalone build.
-              The homepage now leans into the bold storefront rhythm from your reference screenshots.
-            </p>
-            <div class="standalone-home-hero__actions">
-              <a class="standalone-home-button standalone-home-button--solid" href="${routeToHref("/shop")}">
-                Browse Shop
-              </a>
-              <a class="standalone-home-button standalone-home-button--ghost" href="${routeToHref("/blog")}">
-                Read Journal
-              </a>
-            </div>
-          </div>
-
-          <div class="standalone-home-stage" style="--home-stage-accent:${escapeHtml(activeSlide.accent)}">
-            <div
-              class="standalone-home-stage__backdrop"
-              style="background-image:url('${toSiteHref(activeSlide.imagePath)}')"
-            ></div>
-            <div class="standalone-home-stage__wash"></div>
-            <button
-              class="standalone-home-stage__arrow standalone-home-stage__arrow--left"
-              type="button"
-              data-home-slide="prev"
-              aria-label="Previous featured product"
-            >
-              ${iconSvg("arrowLeft")}
-            </button>
-            <button
-              class="standalone-home-stage__arrow standalone-home-stage__arrow--right"
-              type="button"
-              data-home-slide="next"
-              aria-label="Next featured product"
-            >
-              ${iconSvg("arrowRight")}
-            </button>
-            <article class="standalone-home-stage__poster">
-              <span class="standalone-home-stage__badge">${escapeHtml(activeSlide.badge || "Feature")}</span>
-              <div class="standalone-home-stage__poster-image">
-                <img src="${toSiteHref(activeSlide.imagePath)}" alt="${escapeHtml(activeSlide.name)}">
-              </div>
-              <div class="standalone-home-stage__poster-copy">
-                <p class="standalone-home-stage__eyebrow">${escapeHtml(activeSlide.category)}</p>
-                <h2>${escapeHtml(activeSlide.name)}</h2>
-                <p>${escapeHtml(activeSlide.tagline)}</p>
-                <div class="standalone-home-stage__price-row">
-                  <strong>${formatCurrency(activeSlide.price)}</strong>
-                  ${
-                    activeSlide.compareAt
-                      ? `<span>${formatCurrency(activeSlide.compareAt)}</span>`
-                      : ""
-                  }
-                </div>
-              </div>
-            </article>
-            <div class="standalone-home-stage__rail">
-              ${heroProducts
-                .map(
-                  (product, index) => `
-                    <button
-                      class="standalone-home-stage__rail-item${
-                        index === HOME_STATE.slideIndex ? " is-active" : ""
-                      }"
-                      type="button"
-                      data-home-slide-to="${index}"
-                    >
-                      <span>${escapeHtml(product.name)}</span>
-                      <small>${escapeHtml(product.category)}</small>
-                    </button>
-                  `,
-                )
-                .join("")}
-            </div>
-          </div>
-        </section>
-
-        <section class="standalone-home-shelf">
-          <div class="standalone-home-shelf__filters" aria-label="Product filters">
-            <button
-              class="standalone-home-filter${HOME_STATE.filter === "all" ? " is-active" : ""}"
-              type="button"
-              data-home-filter="all"
-            >
-              All Products
-            </button>
-            ${categories
-              .map(
-                (category) => `
-                  <button
-                    class="standalone-home-filter${
-                      HOME_STATE.filter === category.key ? " is-active" : ""
-                    }"
-                    type="button"
-                    data-home-filter="${escapeHtml(category.key)}"
-                  >
-                    ${escapeHtml(category.label)}
-                  </button>
-                `,
-              )
-              .join("")}
-          </div>
-
-          <div class="standalone-home-grid">
-            ${visibleProducts
-              .map(
-                (product) => `
-                  <article class="standalone-home-card" style="--home-card-accent:${escapeHtml(product.accent)}">
-                    <div class="standalone-home-card__media">
-                      <span class="standalone-home-card__badge">${escapeHtml(product.badge || "Sale")}</span>
-                      <img src="${toSiteHref(product.imagePath)}" alt="${escapeHtml(product.name)}">
-                    </div>
-                    <div class="standalone-home-card__body">
-                      <p class="standalone-home-card__category">${escapeHtml(product.category)}</p>
-                      <h3 class="standalone-home-card__title">${escapeHtml(product.name)}</h3>
-                      <p class="standalone-home-card__copy">${escapeHtml(product.description)}</p>
-                      <div class="standalone-home-card__price">
-                        <strong>${formatCurrency(product.price)}</strong>
-                        ${
-                          product.compareAt
-                            ? `<span>${formatCurrency(product.compareAt)}</span>`
-                            : ""
-                        }
-                      </div>
-                      <div class="standalone-home-card__actions">
-                        <a class="standalone-home-card__cta" href="${routeToHref("/shop")}">
-                          <span>View Product</span>
-                          <span class="standalone-home-card__cta-icon">${iconSvg("arrowRight")}</span>
-                        </a>
-                        <a
-                          class="standalone-home-card__icon"
-                          href="${buildHref("/search", { q: product.name })}"
-                          aria-label="Search for ${escapeHtml(product.name)}"
-                        >
-                          ${iconSvg("eye")}
-                        </a>
-                        <button
-                          class="standalone-home-card__icon"
-                          type="button"
-                          data-home-add-to-cart="${escapeHtml(product.id)}"
-                          aria-label="Add ${escapeHtml(product.name)} to cart"
-                        >
-                          ${iconSvg("cart")}
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                `,
-              )
-              .join("")}
-          </div>
-        </section>
-
-        <section class="standalone-home-notes">
-          <div class="standalone-home-notes__heading">
-            <div>
-              <p class="standalone-home-kicker">From the journal</p>
-              <h2>Notes, tests, and launch thinking.</h2>
-            </div>
-            <a class="standalone-home-button standalone-home-button--ghost" href="${routeToHref("/blog")}">
-              See all notes
-            </a>
-          </div>
-          <div class="standalone-home-notes__grid">
-            ${posts
-              .map(
-                (post) => `
-                  <a
-                    class="standalone-home-note"
-                    href="${buildHref("/blog/post", { slug: post.slug })}"
-                  >
-                    <span class="standalone-home-note__tag">${escapeHtml(post.category)}</span>
-                    <h3>${escapeHtml(post.title)}</h3>
-                    <p>${escapeHtml(post.excerpt)}</p>
-                    <div class="standalone-home-note__meta">
-                      <span>${formatDate(post.publishedAt)}</span>
-                      <span>${estimateReadingTime(post.content)} min read</span>
-                    </div>
-                  </a>
-                `,
-              )
-              .join("")}
-          </div>
-        </section>
-      </div>
-    `;
-
-    page.querySelectorAll("[data-home-slide]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const direction = button.dataset.homeSlide === "next" ? 1 : -1;
-        HOME_STATE.slideIndex =
-          (HOME_STATE.slideIndex + direction + heroProducts.length) % heroProducts.length;
-        injectHomepageRedesign();
-      });
-    });
-
-    page.querySelectorAll("[data-home-slide-to]").forEach((button) => {
-      button.addEventListener("click", () => {
-        HOME_STATE.slideIndex = Number(button.dataset.homeSlideTo) || 0;
-        injectHomepageRedesign();
-      });
-    });
-
-    page.querySelectorAll("[data-home-filter]").forEach((button) => {
-      button.addEventListener("click", () => {
-        HOME_STATE.filter = button.dataset.homeFilter || "all";
-        injectHomepageRedesign();
-      });
-    });
-
-    page.querySelectorAll("[data-home-add-to-cart]").forEach((button) => {
-      button.addEventListener("click", () => {
-        addProductToCart(button.dataset.homeAddToCart, 1);
-        const product = getProducts().find((entry) => entry.id === button.dataset.homeAddToCart);
-        if (product) {
-          showToast(`${product.name} added to cart.`);
-        }
-      });
-    });
-  }
-
   function isRecipeDetailRoute(route) {
     return route.startsWith("/all-recipes/") && !LISTING_ROUTES.has(route);
   }
@@ -1539,7 +1079,7 @@ People relax when the host looks relaxed. Serve food in waves. Let there be paus
 
   function injectHomepageJournal() {
     const route = getCurrentRoute();
-    if (route !== "/" || document.body.classList.contains("standalone-homepage-mode")) {
+    if (route !== "/") {
       const existing = document.querySelector(".standalone-home-journal");
       if (existing) {
         existing.remove();
@@ -2621,7 +2161,6 @@ People relax when the host looks relaxed. Serve food in waves. Let there be paus
     injectDock();
     bindNewsletterForms();
     bindStandaloneShopLinks();
-    injectHomepageRedesign();
     injectFavoriteButton();
     injectHomepageJournal();
     renderCustomApp();
